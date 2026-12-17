@@ -1,6 +1,6 @@
 import React from 'react'
 
-const SinglePost = () => {
+const Admin = () => {
   return (
     <div>
       
@@ -8,4 +8,4 @@ const SinglePost = () => {
   )
 }
 
-export default SinglePost
+export default Admin

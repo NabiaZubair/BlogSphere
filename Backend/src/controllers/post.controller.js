@@ -82,9 +82,27 @@ export const createPost = async (req, res, next) => {
 export const getPosts = async (req, res, next) => {
     try {
         const page = Math.max(Number(req.query.page) || 1, 1);
-        const limit = Math.min(Math.max(Number(req.query.limit) || 10, 1), 50);
+        const limit = Math.min(Math.max(Number(req.query.limit) || 12, 1), 50);
+        const {category ,tag, search}=req.query;
+
 
         const filter = { status: "published" };
+
+        if(category){
+            if(!mongoose.isValidObjectId(category)){
+                throw httpError(400, "invalid category id");
+            }
+            filter.category=category;
+        }
+
+        if(tag){
+            filter.tags=String(tag).trim().toLocaleLowerCase();
+        }
+
+        if(search){
+            const safe=String(search).trim().slice(0,100)
+            .replace()
+        }
         const [posts, total] = await Promise.all([
             PostModel.find(filter).
                 populate("author", "username").

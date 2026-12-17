@@ -1,6 +1,6 @@
 import React from 'react'
 
-const WritePost = () => {
+const CreatePost = () => {
   return (
     <div>
       
@@ -8,4 +8,4 @@ const WritePost = () => {
   )
 }
 
-export default WritePost
+export default CreatePost
